@@ -1,0 +1,16 @@
+{
+  "name": "student/lab2-php-patterns",
+  "description": "Учебная лабораторная работа: Singleton, Factory Method и MVC",
+  "type": "project",
+  "require": {
+    "php": ">=8.2"
+  },
+  "require-dev": {
+    "smeghead/php-class-diagram": "^1.6"
+  },
+  "autoload": {
+    "classmap": [
+      "patterns/"
+    ]
+  }
+}

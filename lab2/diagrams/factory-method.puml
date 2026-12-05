@@ -1,0 +1,27 @@
+@startuml class-diagram
+  class "UserCreator\n<b>Создатель объявляет фабричный метод и общий алгоритм создания списка.</b>" as UserCreator {
+    +createUsers(source)
+    {abstract} #createUser(data)
+  }
+  class "StandardUserCreator\n<b>Конкретный создатель объектов User.</b>" as StandardUserCreator {
+    #createUser(data)
+  }
+  class "User\n<b>Продукт, который создаётся фабричным методом.</b>" as User {
+    -id : int
+    -name : string
+    -email : string
+    +__construct(id, name, email)
+    +getId()
+    +getName()
+    +getEmail()
+  }
+  class "Users\n<b>Источник исходных данных пользователей.</b>" as Users {
+    +users : array<int, array{id: int, name: string, email: string}>
+    +all()
+  }
+  StandardUserCreator ..> User
+  UserCreator "1" ..> "*" User
+  UserCreator ..> User
+  UserCreator ..> Users
+  UserCreator <|-- StandardUserCreator
+@enduml

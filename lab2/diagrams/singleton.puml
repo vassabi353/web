@@ -1,0 +1,14 @@
+@startuml class-diagram
+  class "Settings\n<b>Singleton: в пределах одного PHP-запроса существует один экземпляр Settings.</b>" as Settings {
+    -instance : ?Settings
+    -values : array<string, (int|float|string|bool|null)>
+    -__construct()
+    -__clone()
+    +__wakeup()
+    {static} +getInstance()
+    +set(key, value)
+    +get(key)
+    +all()
+  }
+  Settings ..> Settings
+@enduml

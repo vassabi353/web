@@ -1,0 +1,30 @@
+@startuml class-diagram
+  class "User\n<b>Модель пользователя — хранит данные одной записи.</b>" as User {
+    -id : int
+    -name : string
+    -email : string
+    +__construct(id, name, email)
+    +getId()
+    +getName()
+    +getEmail()
+  }
+  class "UserController\n<b>Контроллер связывает модель (репозиторий) и представление.</b>" as UserController {
+    -repository : UserRepository
+    -view : MarkdownView
+    +__construct(repository, view)
+    +index()
+  }
+  class "MarkdownView\n<b>Представление: преобразует коллекцию моделей в текст Markdown.</b>" as MarkdownView {
+    +render(users)
+  }
+  class "UserRepository\n<b>Модельный слой: предоставляет контроллеру данные пользователей.</b>" as UserRepository {
+    -rows : array<int, array{id: int, name: string, email: string}>
+    +__construct()
+    +findAll()
+  }
+  MarkdownView "1" ..> "*" User
+  UserController ..> MarkdownView
+  UserController ..> UserRepository
+  UserRepository "1" ..> "*" User
+  UserRepository ..> User
+@enduml

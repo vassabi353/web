@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторная работа №2 — шаблоны проектирования</title>
+  <style>
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; font: 16px/1.6 Arial, sans-serif; color: #202124; }
+    h1 { line-height: 1.25; }
+    section { margin: 26px 0; padding: 18px 22px; border: 1px solid #dadce0; border-radius: 10px; }
+    a { color: #1558b0; }
+    li { margin: 7px 0; }
+    code { background: #f1f3f4; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Лабораторная работа №2</h1>
+  <p>Примеры реализации шаблонов проектирования на PHP 8.</p>
+
+  <section>
+    <h2>1. Одиночка (Singleton)</h2>
+    <p>Сохранение числового, строкового и логического значений в единственном экземпляре <code>Settings</code>.</p>
+    <ul>
+      <li><a href="patterns/singleton/settings_use.php">Запустить пример Singleton</a></li>
+      <li><a href="diagrams/singleton.puml">Диаграмма классов Singleton (PlantUML)</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Фабричный метод (Factory Method)</h2>
+    <p>Создание объектов пользователей через фабричный метод.</p>
+    <ul>
+      <li><a href="patterns/factory_method/factory_use.php">Запустить пример Factory Method</a></li>
+      <li><a href="diagrams/factory-method.puml">Диаграмма классов Factory Method (PlantUML)</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Модель-Представление-Контроллер (MVC)</h2>
+    <p>Вывод пользователей с помощью представления <code>MarkdownView</code> в формате Markdown.</p>
+    <ul>
+      <li><a href="patterns/mvc/mvc_use.php">Запустить пример MVC</a></li>
+      <li><a href="diagrams/mvc.puml">Диаграмма классов MVC (PlantUML)</a></li>
+    </ul>
+  </section>
+
+</body>
+</html>
