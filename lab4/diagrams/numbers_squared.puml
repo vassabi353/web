@@ -1,0 +1,28 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+interface Iterator {
+    + rewind() : void
+    + valid() : bool
+    + next() : void
+    + key() : mixed
+    + current() : mixed
+}
+
+class NumbersSquared {
+    - start : int
+    - end : int
+    - current : int
+    --
+    + __construct(start : int, end : int)
+    + rewind() : void
+    + valid() : bool
+    + next() : void
+    + key() : int
+    + current() : int | float
+}
+
+Iterator <|.. NumbersSquared
+
+@enduml
