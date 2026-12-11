@@ -24,7 +24,7 @@ class NewsDB implements INewsDB, IteratorAggregate
     /**
      * @var string Абсолютный адрес новостной ленты.
      */
-    const RSS_LINK = 'http://f1338351.xsph.ru/lab5/news/news.php';
+    const RSS_LINK = 'http://f1338351.xsph.ru/lab6/news/news.php';
 
     /**
      * Соединение с базой данных через PDO.
