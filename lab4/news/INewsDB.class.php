@@ -1,35 +1,33 @@
 <?php
 /**
- *	inerface INewsDB
- *	содержит основные методы для работы с новостной лентой
-*/
+ * Определяет контракт работы с новостной лентой.
+ */
 interface INewsDB{
 	/**
-	 *	Добавление новой записи в новостную ленту
-	 *	
-	 *	@param string $title - заголовок новости
-	 *	@param string $category - категория новости
-	 *	@param string $description - текст новости
-	 *	@param string $source - источник новости
-	 *	
-	 *	@return boolean - результат успех/ошибка
-	*/
+	 * Добавляет новость в таблицу msgs с текущей временной меткой.
+	 *
+	 * @param string $title Заголовок новости.
+	 * @param int $category Идентификатор категории.
+	 * @param string $description Содержание новости.
+	 * @param string $source Источник новости.
+	 * @return bool Результат выполнения SQL-запроса.
+	 */
 	function saveNews($title, $category, $description, $source);
 	
     /**
-	 *	Выборка всех записей из новостной ленты
-	 *	
-	 *	@return array - результат выборки в виде массива
-	*/
-	function getNews();
+     * Получает все новости вместе с названиями категорий.
+     * Записи сортируются по убыванию идентификатора.
+     *
+     * @return array<int, array<string, mixed>>|false Массив новостей или false при ошибке запроса.
+     */
+    function getNews();
 	
     /**
-	 *	Удаление записи из новостной ленты
-	 *	
-	 *	@param integer $id - идентификатор удаляемой записи
-	 *	
-	 *	@return boolean - результат успех/ошибка
-	*/
-	function deleteNews($id);
+     * Удаляет новость по её идентификатору.
+     *
+     * @param int $id Идентификатор удаляемой новости.
+     * @return bool true, если запись удалена; иначе false.
+     */
+    function deleteNews($id);
 }
 ?>
