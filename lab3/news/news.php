@@ -48,6 +48,13 @@ if (isset($_GET['del'])) {
   <?php
     require __DIR__ . '/get_news.inc.php';
   ?>
+
+  <hr>
+  <h2>Диаграмма классов</h2>
+
+  <img src="diagrams/news.svg"
+      alt="UML-диаграмма классов"
+      style="max-width: 100%; height: auto;">
   
 </body>
 </html>

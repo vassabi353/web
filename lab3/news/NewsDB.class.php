@@ -64,6 +64,10 @@ class NewsDB implements INewsDB
 
         $stmt = $this->_db->prepare($sql);
 
+        if ($stmt === false) {
+            return false;
+        }
+
         $stmt->bindValue(':title', $title, SQLITE3_TEXT);
         $stmt->bindValue(':category', $category, SQLITE3_INTEGER);
         $stmt->bindValue(':description', $description, SQLITE3_TEXT);
