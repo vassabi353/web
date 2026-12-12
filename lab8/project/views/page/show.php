@@ -1,0 +1,1 @@
+<p><?= htmlspecialchars($text) ?></p>
