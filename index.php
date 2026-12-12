@@ -36,7 +36,7 @@ function findLabs(): array
  */
 function findEntryPoint(string $lab): ?string
 {
-    $files = ['index.php', 'index.html', 'users.php', 'news.php', 'news/news.php'];
+    $files = ['index.php', 'index.html', 'users.php', 'news.php', 'news/news.php', 'registration.php'];
     if ($lab === 'lab3') {
         array_unshift($files, 'news/news.php');
     }
