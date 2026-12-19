@@ -113,4 +113,47 @@ class PageController extends Controller
         $data = $page->getByRange(2, 5);
         var_dump($data);
     }
+
+    /**
+     * Отображает одну статью из базы данных.
+     *
+     * @param array $params Параметры маршрута.
+     * @return \Core\Page
+     */
+    public function one($params)
+    {
+        $page = (new Page)->getArticleById($params['id']);
+
+        if (!$page) {
+            $this->title = 'Страница не найдена';
+
+            return $this->render('common/message', [
+                'message' => 'Страница не найдена.',
+            ]);
+        }
+
+        $this->title = $page['title'];
+
+        return $this->render('page/one', [
+            'text' => $page['text'],
+            'h1' => $this->title,
+        ]);
+    }
+
+    /**
+     * Отображает список всех статей из базы данных.
+     *
+     * @return \Core\Page
+     */
+    public function all()
+    {
+        $this->title = 'Список всех страниц';
+
+        $pages = (new Page)->getAllArticles();
+
+        return $this->render('page/all', [
+            'pages' => $pages,
+            'h1' => $this->title,
+        ]);
+    }
 }

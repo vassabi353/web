@@ -54,4 +54,31 @@ class Page extends Model
             "SELECT id, title FROM page"
         );
     }
+
+    /**
+     * Получает статью по её идентификатору.
+     *
+     * @param int $id Идентификатор статьи.
+     * @return array|null
+     */
+    public function getArticleById($id)
+    {
+        $id = (int) $id;
+
+        return $this->findOne(
+            "SELECT * FROM pages WHERE id=$id"
+        );
+    }
+
+    /**
+     * Получает идентификаторы и заголовки всех статей.
+     *
+     * @return array
+     */
+    public function getAllArticles()
+    {
+        return $this->findMany(
+            "SELECT id, title FROM pages ORDER BY id"
+        );
+    }
 }

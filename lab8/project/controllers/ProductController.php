@@ -3,6 +3,7 @@
 namespace Project\Controllers;
 
 use Core\Controller;
+use Project\Models\Product;
 
 /**
  * Контроллер для получения и отображения данных продуктов.
@@ -91,6 +92,47 @@ class ProductController extends Controller
 
         return $this->render('product/all', [
             'products' => $this->products,
+        ]);
+    }
+
+    /**
+     * Отображает один продукт из базы данных.
+     *
+     * @param array $params Параметры маршрута.
+     * @return \Core\Page
+     */
+    public function one($params)
+    {
+        $product = (new Product)->getById($params['id']);
+
+        if (!$product) {
+            $this->title = 'Продукт не найден';
+
+            return $this->render('common/message', [
+                'message' => 'Продукт не найден.',
+            ]);
+        }
+
+        $this->title = $product['name'];
+
+        return $this->render('product/one', [
+            'product' => $product,
+        ]);
+    }
+
+    /**
+     * Отображает каталог продуктов из базы данных.
+     *
+     * @return \Core\Page
+     */
+    public function catalog()
+    {
+        $this->title = 'Каталог продуктов';
+
+        $products = (new Product)->getAll();
+
+        return $this->render('product/catalog', [
+            'products' => $products,
         ]);
     }
 }
