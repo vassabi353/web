@@ -157,7 +157,7 @@ class NewsDB implements INewsDB, IteratorAggregate
 
     /**
      * Открывает базу данных и при отсутствии файла создаёт таблицы и начальные категории.
-     * Загружает категории для последующей итерации.
+     * Загружает категории для последующей итерации и при необходимости создаёт RSS.
      */
     public function __construct()
     {
@@ -194,6 +194,10 @@ class NewsDB implements INewsDB, IteratorAggregate
         }
 
         $this->getCategories();
+
+        if (!is_file(__DIR__ . '/' . self::RSS_NAME)) {
+            $this->createRss();
+        }
     }
 
     /**

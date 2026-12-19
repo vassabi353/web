@@ -2,10 +2,28 @@
 
 session_start();
 
-$image = imagecreatefromjpeg(__DIR__ . '/noise.jpg');
+// Не оставляем код от предыдущего изображения при ошибке генерации.
+unset($_SESSION['captcha']);
+header('Cache-Control: no-store');
+
+function captchaUnavailable(): void
+{
+    http_response_code(503);
+    header('Content-Type: text/plain; charset=UTF-8');
+    exit('Изображение недоступно.');
+}
+
+if (!function_exists('imagecreatefromjpeg') ||
+    !function_exists('imagettfbbox') ||
+    !function_exists('imagettftext') ||
+    !function_exists('imagejpeg')) {
+    captchaUnavailable();
+}
+
+$image = @imagecreatefromjpeg(__DIR__ . '/noise.jpg');
 
 if ($image === false) {
-    exit('Не удалось загрузить изображение');
+    captchaUnavailable();
 }
 
 $color = imagecolorallocate($image, 0, 0, 0);
@@ -40,7 +58,12 @@ for ($i = 0; $i < $length; $i++) {
     $size = random_int($minSize, $maxSize);
     $angle = random_int(-20, 20);
 
-    $box = imagettfbbox($size, $angle, $font, $code[$i]);
+    $box = @imagettfbbox($size, $angle, $font, $code[$i]);
+
+    if ($box === false) {
+        imagedestroy($image);
+        captchaUnavailable();
+    }
 
     $minX = min($box[0], $box[2], $box[4], $box[6]);
     $maxX = max($box[0], $box[2], $box[4], $box[6]);
@@ -53,7 +76,7 @@ for ($i = 0; $i < $length; $i++) {
 
     $drawY = max(-$minY, min($y, imagesy($image) - 1 - $maxY));
 
-    imagettftext(
+    if (@imagettftext(
         $image,
         $size,
         $angle,
@@ -62,16 +85,26 @@ for ($i = 0; $i < $length; $i++) {
         $color,
         $font,
         $code[$i]
-    );
+    ) === false) {
+        imagedestroy($image);
+        captchaUnavailable();
+    }
 
     $x += $step;
 }
 
+// Записываем код в сессию только после успешного формирования JPEG.
+ob_start();
+$encoded = @imagejpeg($image, null, 50);
+$jpeg = ob_get_clean();
+imagedestroy($image);
+
+if (!$encoded || $jpeg === false || $jpeg === '') {
+    captchaUnavailable();
+}
+
 $_SESSION['captcha'] = $code;
+session_write_close();
 
 header('Content-Type: image/jpeg');
-header('Cache-Control: no-store');
-
-imagejpeg($image, null, 50);
-
-imagedestroy($image);
+echo $jpeg;

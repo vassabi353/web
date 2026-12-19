@@ -1,12 +1,12 @@
 <?php
 
-$title = trim($_POST['title'] ?? '');
+$title = trim($formData['title']);
 $category = filter_var(
-    $_POST['category'] ?? '',
+    $formData['category'],
     FILTER_VALIDATE_INT
 );
-$description = trim($_POST['description'] ?? '');
-$source = trim($_POST['source'] ?? '');
+$description = trim($formData['description']);
+$source = trim($formData['source']);
 
 if (
     $title === '' ||
